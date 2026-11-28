@@ -1,5 +1,18 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  DefaultValuePipe,
+  Delete,
+  Get,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { Pagination } from 'nestjs-typeorm-paginate';
 
 import { UserRolesAllowed } from '../auth/decorators/user-roles.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -34,8 +47,11 @@ export class UsersController {
   @ApiBearerAuth()
   @UserRolesAllowed(UserRoles.ADMIN)
   @UseGuards(JwtAuthGuard, UserRoleGuard)
-  findAll(): Promise<UserDto[]> {
-    return this.usersService.findAll();
+  findAndPaginate(
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+  ): Promise<Pagination<UserDto>> {
+    return this.usersService.findAndPaginate(page, limit);
   }
 
   @Get(':id')

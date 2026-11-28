@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { paginate, Pagination } from 'nestjs-typeorm-paginate';
 import { Repository } from 'typeorm';
 
 import { UserCreateDto } from './dtos/user-create.dto';
@@ -31,6 +32,26 @@ export class UsersService {
         role: true,
       },
     });
+  }
+
+  async findAndPaginate(page = 1, limit = 10): Promise<Pagination<UserDto>> {
+    return paginate<UserEntity>(
+      this.usersRepository,
+      { page, limit },
+      {
+        select: {
+          id: true,
+          createdAt: true,
+          updatedAt: true,
+          isActive: true,
+          deletedAt: true,
+          name: true,
+          email: true,
+          role: true,
+        },
+        order: { createdAt: 'DESC' },
+      },
+    );
   }
 
   async findOne(id: string): Promise<UserDto | null> {
