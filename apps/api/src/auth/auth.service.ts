@@ -2,7 +2,7 @@ import { PasswordHasher } from '@nestjs/authentication';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 
-import { CompanyMemberDto } from '../companies/dto/company-member.dto';
+import { CompanyMemberDto } from '../companies/dtos/company-member.dto';
 import { CompanyMemberEntity } from '../companies/entities/company-member.entity';
 import { UserEntity, UserRoles } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';

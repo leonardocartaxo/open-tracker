@@ -6,8 +6,8 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { UserRoleGuard } from '../auth/guards/user-role.guard';
 import { UserRoles } from '../users/entities/user.entity';
 import { CompaniesService } from './companies.service';
-import { CompanyCreateDto } from './dto/company-create.dto';
-import { CompanyUpdateDto } from './dto/company-update.dto';
+import { CompanyCreateDto } from './dtos/company-create.dto';
+import { CompanyUpdateDto } from './dtos/company-update.dto';
 
 @Controller('companies')
 export class CompaniesController {

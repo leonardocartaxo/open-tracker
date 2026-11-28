@@ -1,7 +1,7 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 
-import { CompanyMemberCreateDto } from '../../companies/dto/company-member-create.dto';
+import { CompanyMemberCreateDto } from '../../companies/dtos/company-member-create.dto';
 import { CompanyMemberRole } from '../../companies/entities/company-member.entity';
 import { UserRoles } from '../../users/entities/user.entity';
 import { CurrentUser } from '../dtos/current-user.dto';

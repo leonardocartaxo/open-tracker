@@ -8,8 +8,8 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { UserRoleGuard } from '../auth/guards/user-role.guard';
 import { UserRoles } from '../users/entities/user.entity';
 import { CompanyMembersService } from './company-members.service';
-import { CompanyMemberCreateDto } from './dto/company-member-create.dto';
-import { CompanyMemberUpdateDto } from './dto/company-member-update.dto';
+import { CompanyMemberCreateDto } from './dtos/company-member-create.dto';
+import { CompanyMemberUpdateDto } from './dtos/company-member-update.dto';
 import { CompanyMemberRole } from './entities/company-member.entity';
 
 @Controller('company-members')

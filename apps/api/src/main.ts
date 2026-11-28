@@ -20,11 +20,12 @@ async function bootstrap() {
   SwaggerModule.setup('docs', app, documentFactory);
 
   const port = process.env.PORT ?? 3000;
-  await app.listen(port);
-  // await app.listen(port, '0.0.0.0');
+  // await app.listen(port);
+  await app.listen(port, '0.0.0.0');
 
   Logger.log(`open-tracker listening on port ${port}`, 'Bootstrap');
-  Logger.log(`Swagger docs available at /docs`, 'Bootstrap');
+  Logger.log(`Application is running on: ${await app.getUrl()}`, 'Bootstrap');
+  Logger.log(`Swagger docs available at ${await app.getUrl()}/docs`, 'Bootstrap');
 }
 
 void bootstrap();

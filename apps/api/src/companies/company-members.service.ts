@@ -2,9 +2,9 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
-import { CompanyMemberCreateDto } from './dto/company-member-create.dto';
-import { CompanyMemberUpdateDto } from './dto/company-member-update.dto';
-import { CompanyMemberDto } from './dto/company-member.dto';
+import { CompanyMemberCreateDto } from './dtos/company-member-create.dto';
+import { CompanyMemberUpdateDto } from './dtos/company-member-update.dto';
+import { CompanyMemberDto } from './dtos/company-member.dto';
 import { CompanyMemberEntity } from './entities/company-member.entity';
 
 @Injectable()

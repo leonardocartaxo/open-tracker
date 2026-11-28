@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsNotEmpty } from 'class-validator';
 
-import { CompanyMemberDto } from '../../companies/dto/company-member.dto';
+import { CompanyMemberDto } from '../../companies/dtos/company-member.dto';
 import { UserEntity, UserRoles } from '../entities/user.entity';
 
 export class UserDto implements Omit<UserEntity, 'hashedPassword'> {
