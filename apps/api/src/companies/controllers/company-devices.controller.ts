@@ -19,7 +19,6 @@ import { CompanyRolesAllowed } from '../../auth/decorators/company-roles.decorat
 import { UserRolesAllowed } from '../../auth/decorators/user-roles.decorator';
 import { CompanyRoleGuard } from '../../auth/guards/company-role.guard';
 import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
-import { UserRoleGuard } from '../../auth/guards/user-role.guard';
 import { UserRoles } from '../../users/entities/user.entity';
 import { BaseController } from '../../utils/base.controller';
 import { CompanyDeviceCreateDto } from '../dtos/company-device-create.dto';
@@ -63,8 +62,8 @@ export class CompanyDevicesController extends BaseController<
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
   @ApiBearerAuth()
-  @UserRolesAllowed(UserRoles.ADMIN)
-  @UseGuards(JwtAuthGuard, UserRoleGuard)
+  @CompanyRolesAllowed(CompanyMemberRole.VIEWER)
+  @UseGuards(JwtAuthGuard, CompanyRoleGuard)
   findAndPaginate(
     @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
     @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
@@ -78,8 +77,8 @@ export class CompanyDevicesController extends BaseController<
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
   @ApiBearerAuth()
-  @UserRolesAllowed(UserRoles.ADMIN)
-  @UseGuards(JwtAuthGuard, UserRoleGuard)
+  @CompanyRolesAllowed(CompanyMemberRole.VIEWER)
+  @UseGuards(JwtAuthGuard, CompanyRoleGuard)
   findOne(@Param('id') id: string): Promise<CompanyDeviceDto> {
     return this.companyDevicesService.getById(id);
   }
@@ -91,7 +90,8 @@ export class CompanyDevicesController extends BaseController<
   @ApiResponse({ status: 403, description: 'Forbidden' })
   @ApiBearerAuth()
   @UserRolesAllowed(UserRoles.ADMIN)
-  @UseGuards(JwtAuthGuard, UserRoleGuard)
+  @CompanyRolesAllowed(CompanyMemberRole.MANAGER)
+  @UseGuards(JwtAuthGuard, CompanyRoleGuard)
   put(@Param('id') id: string, @Body() companyDeviceCreateDto: CompanyDeviceCreateDto): Promise<CompanyDeviceDto> {
     return this.companyDevicesService.update(id, companyDeviceCreateDto);
   }
@@ -103,7 +103,8 @@ export class CompanyDevicesController extends BaseController<
   @ApiResponse({ status: 403, description: 'Forbidden' })
   @ApiBearerAuth()
   @UserRolesAllowed(UserRoles.ADMIN)
-  @UseGuards(JwtAuthGuard, UserRoleGuard)
+  @CompanyRolesAllowed(CompanyMemberRole.MANAGER)
+  @UseGuards(JwtAuthGuard, CompanyRoleGuard)
   patch(@Param('id') id: string, @Body() companyDeviceUpdateDto: CompanyDeviceUpdateDto): Promise<CompanyDeviceDto> {
     return this.companyDevicesService.update(id, companyDeviceUpdateDto);
   }
@@ -115,7 +116,8 @@ export class CompanyDevicesController extends BaseController<
   @ApiResponse({ status: 403, description: 'Forbidden' })
   @ApiBearerAuth()
   @UserRolesAllowed(UserRoles.ADMIN)
-  @UseGuards(JwtAuthGuard, UserRoleGuard)
+  @CompanyRolesAllowed(CompanyMemberRole.MANAGER)
+  @UseGuards(JwtAuthGuard, CompanyRoleGuard)
   delete(@Param('id') id: string): Promise<boolean> {
     return this.companyDevicesService.delete(id);
   }
