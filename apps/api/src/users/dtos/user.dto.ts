@@ -44,3 +44,7 @@ export class UserDto implements Omit<UserEntity, 'hashedPassword'> {
   @ApiProperty()
   companyMembers: CompanyMemberDto[];
 }
+
+export const toDto = (userEntity: UserEntity): UserDto => {
+  return userEntity as unknown as UserDto;
+};

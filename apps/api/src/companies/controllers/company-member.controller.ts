@@ -1,16 +1,16 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
 
-import { CompanyRolesAllowed } from '../auth/decorators/company-roles.decorator';
-import { UserRolesAllowed } from '../auth/decorators/user-roles.decorator';
-import { CompanyRoleGuard } from '../auth/guards/company-role.guard';
-import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
-import { UserRoleGuard } from '../auth/guards/user-role.guard';
-import { UserRoles } from '../users/entities/user.entity';
-import { CompanyMembersService } from './company-members.service';
-import { CompanyMemberCreateDto } from './dtos/company-member-create.dto';
-import { CompanyMemberUpdateDto } from './dtos/company-member-update.dto';
-import { CompanyMemberRole } from './entities/company-member.entity';
+import { CompanyRolesAllowed } from '../../auth/decorators/company-roles.decorator';
+import { UserRolesAllowed } from '../../auth/decorators/user-roles.decorator';
+import { CompanyRoleGuard } from '../../auth/guards/company-role.guard';
+import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
+import { UserRoleGuard } from '../../auth/guards/user-role.guard';
+import { UserRoles } from '../../users/entities/user.entity';
+import { CompanyMemberCreateDto } from '../dtos/company-member-create.dto';
+import { CompanyMemberUpdateDto } from '../dtos/company-member-update.dto';
+import { CompanyMemberRole } from '../entities/company-member.entity';
+import { CompanyMembersService } from '../services/company-members.service';
 
 @Controller('company-members')
 export class CompanyMemberController {

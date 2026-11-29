@@ -50,7 +50,7 @@ export abstract class BaseService<
     return entity;
   }
 
-  async get(
+  async getById(
     id: string,
     manager?: EntityManager,
     populateRelations: FindOptionsRelations<Entity> = this.populateRelations,
@@ -69,13 +69,7 @@ export abstract class BaseService<
   async update(id: string, updateDto: UpdateDto, options?: UpdateOptions, manager?: EntityManager): Promise<Dto> {
     await this.baseRepository.update(id, updateDto, options, manager);
 
-    return await this.get(id, manager);
-  }
-
-  async softDelete(id: string, manager?: EntityManager): Promise<boolean> {
-    const result = await this.baseRepository.softDelete(id, manager);
-
-    return (result.affected ?? 0) > 0;
+    return await this.getById(id, manager);
   }
 
   async delete(id: string, manager?: EntityManager): Promise<boolean> {
@@ -84,10 +78,26 @@ export abstract class BaseService<
     return (result.affected ?? 0) > 0;
   }
 
+  async softDelete(id: string, manager?: EntityManager): Promise<boolean> {
+    const result = await this.baseRepository.softDelete(id, manager);
+
+    return (result.affected ?? 0) > 0;
+  }
+
   async remove(entity: Entity, options?: RemoveOptions, manager?: EntityManager): Promise<boolean> {
     const entityRemoved = await this.baseRepository.removeEntity(entity, options, manager);
 
     return !!entityRemoved;
+  }
+
+  async softRemove(id: string, options?: RemoveOptions, manager?: EntityManager): Promise<boolean> {
+    const entity = await this.baseRepository.getById(id, this.populateRelations, manager);
+    if (!entity) {
+      throw new NotFoundException();
+    }
+    const result = await this.baseRepository.softRemove(entity, options, manager);
+
+    return (result.affected ?? 0) > 0;
   }
 
   async findAndPaginate(

@@ -1,11 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { paginate, Pagination } from 'nestjs-typeorm-paginate';
 import { Repository } from 'typeorm';
 
 import { UserCreateDto } from './dtos/user-create.dto';
 import { UserUpdateDto } from './dtos/user-update.dto';
-import { UserDto } from './dtos/user.dto';
+import { toDto, UserDto } from './dtos/user.dto';
 import { UserEntity } from './entities/user.entity';
 
 @Injectable()
@@ -16,11 +16,18 @@ export class UsersService {
   ) {}
 
   async create(userCreateDto: UserCreateDto): Promise<UserDto> {
-    return this.usersRepository.save(this.usersRepository.create(userCreateDto));
+    return this.usersRepository.save(this.usersRepository.create(userCreateDto)).then(toDto);
+  }
+
+  async update(id: string, userUpdateDto: UserUpdateDto): Promise<UserDto> {
+    const user = await this.usersRepository.preload({ id, ...userUpdateDto });
+    if (!user) throw new NotFoundException();
+
+    return this.usersRepository.save(user).then(toDto);
   }
 
   async findAll(): Promise<UserDto[]> {
-    return this.usersRepository.find({
+    const users = await this.usersRepository.find({
       select: {
         id: true,
         createdAt: true,
@@ -32,10 +39,12 @@ export class UsersService {
         role: true,
       },
     });
+
+    return users.map(toDto);
   }
 
   async findAndPaginate(page = 1, limit = 10): Promise<Pagination<UserDto>> {
-    return paginate<UserEntity>(
+    const result = await paginate<UserEntity>(
       this.usersRepository,
       { page, limit },
       {
@@ -52,23 +61,21 @@ export class UsersService {
         order: { createdAt: 'DESC' },
       },
     );
+
+    return { ...result, items: result.items.map(toDto) };
   }
 
   async findOne(id: string): Promise<UserDto | null> {
-    return this.usersRepository.findOne({ where: { id } });
+    const user = await this.usersRepository.findOne({ where: { id } });
+
+    return user ? toDto(user) : null;
   }
 
   async findOneByEmail(email: string, relations?: any): Promise<UserEntity | null> {
     return this.usersRepository.findOne({ where: { email }, relations });
   }
 
-  async update(id: string, updateUserDto: UserUpdateDto): Promise<UserDto | null> {
-    await this.usersRepository.save(Object.assign({ id }, updateUserDto));
-
-    return this.findOne(id);
-  }
-
-  async remove(id: string): Promise<void> {
-    await this.usersRepository.delete({ id });
+  async softDelete(id: string): Promise<void> {
+    await this.usersRepository.softDelete(id);
   }
 }

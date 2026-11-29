@@ -1,8 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 
+import { CompanyEntity } from '../entities/company.entity';
 import { CompaniesService } from './companies.service';
-import { CompanyEntity } from './entities/company.entity';
 
 describe('CompaniesService', () => {
   let service: CompaniesService;

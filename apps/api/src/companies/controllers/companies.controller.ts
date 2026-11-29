@@ -1,13 +1,25 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  DefaultValuePipe,
+  Delete,
+  Get,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
 
-import { UserRolesAllowed } from '../auth/decorators/user-roles.decorator';
-import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
-import { UserRoleGuard } from '../auth/guards/user-role.guard';
-import { UserRoles } from '../users/entities/user.entity';
-import { CompaniesService } from './companies.service';
-import { CompanyCreateDto } from './dtos/company-create.dto';
-import { CompanyUpdateDto } from './dtos/company-update.dto';
+import { UserRolesAllowed } from '../../auth/decorators/user-roles.decorator';
+import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
+import { UserRoleGuard } from '../../auth/guards/user-role.guard';
+import { UserRoles } from '../../users/entities/user.entity';
+import { CompanyCreateDto } from '../dtos/company-create.dto';
+import { CompanyUpdateDto } from '../dtos/company-update.dto';
+import { CompaniesService } from '../services/companies.service';
 
 @Controller('companies')
 export class CompaniesController {
@@ -26,15 +38,18 @@ export class CompaniesController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'Retrieve all companies' })
+  @ApiOperation({ summary: 'Retrieve paginated companies' })
   @ApiResponse({ status: 200, description: 'Companies retrieved successfully' })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
   @ApiBearerAuth()
   @UserRolesAllowed(UserRoles.ADMIN)
   @UseGuards(JwtAuthGuard, UserRoleGuard)
-  findAll() {
-    return this.companiesService.findAll();
+  findAndPaginate(
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+  ) {
+    return this.companiesService.findAndPaginate(page, limit);
   }
 
   @Get(':id')
@@ -69,7 +84,7 @@ export class CompaniesController {
   @ApiBearerAuth()
   @UserRolesAllowed(UserRoles.ADMIN)
   @UseGuards(JwtAuthGuard, UserRoleGuard)
-  remove(@Param('id') id: string) {
-    return this.companiesService.remove(id);
+  softDelete(@Param('id') id: string) {
+    return this.companiesService.softDelete(id);
   }
 }
