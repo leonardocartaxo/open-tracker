@@ -1,5 +1,5 @@
 import { PartialType } from '@nestjs/swagger';
 
-import { CompanyMemberDto } from './company-member.dto';
+import { CompanyMemberCreateDto } from './company-member-create.dto';
 
-export class CompanyMemberUpdateDto extends PartialType(CompanyMemberDto) {}
+export class CompanyMemberUpdateDto extends PartialType(CompanyMemberCreateDto) {}

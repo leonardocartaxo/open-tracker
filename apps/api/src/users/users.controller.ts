@@ -40,7 +40,7 @@ export class UsersController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'Find all Users' })
+  @ApiOperation({ summary: 'Retrieve paginated Users' })
   @ApiResponse({ status: 200, description: 'The Users have been successfully found.', type: [UserDto] })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
@@ -86,7 +86,7 @@ export class UsersController {
   @ApiBearerAuth()
   @UserRolesAllowed(UserRoles.ADMIN)
   @UseGuards(JwtAuthGuard, UserRoleGuard)
-  remove(@Param('id') id: string) {
-    return this.usersService.remove(id);
+  softDelete(@Param('id') id: string) {
+    return this.usersService.softDelete(id);
   }
 }

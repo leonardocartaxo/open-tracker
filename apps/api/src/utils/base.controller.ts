@@ -1,9 +1,10 @@
-import { Body, Delete, Get, Param, Post, Put, Query } from '@nestjs/common';
+import { Body, Delete, Get, Param, Patch, Post, Put, Query } from '@nestjs/common';
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { Pagination } from 'nestjs-typeorm-paginate';
 import { DeepPartial, ObjectLiteral } from 'typeorm';
 import { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 
+import { CompanyDeviceDto } from '../companies/dtos/company-device.dto';
 import { handleControllerGenericErrors } from './base.error-handler';
 import { BaseService } from './base.service';
 
@@ -17,6 +18,8 @@ export abstract class BaseController<
 
   @Post('')
   @ApiOperation({ summary: 'Create an item' })
+  @ApiResponse({ status: 200, description: 'Item created successfully', type: CompanyDeviceDto })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
   public async create(@Body() createDto: CreateDto): Promise<Dto> {
     try {
@@ -28,10 +31,12 @@ export abstract class BaseController<
 
   @Get(':id')
   @ApiOperation({ summary: 'Get an item' })
+  @ApiResponse({ status: 200, description: 'Item retrieved successfully', type: CompanyDeviceDto })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
-  public async get(@Param('id') id: string): Promise<Dto> {
+  public async findOne(@Param('id') id: string): Promise<Dto> {
     try {
-      return await this.baseService.get(id);
+      return await this.baseService.getById(id);
     } catch (error) {
       return handleControllerGenericErrors(error);
     }
@@ -39,6 +44,8 @@ export abstract class BaseController<
 
   // @Get('')
   @ApiOperation({ summary: 'List all items' })
+  @ApiResponse({ status: 200, description: 'Items retrieved successfully', type: [CompanyDeviceDto] })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
   public async getAll(): Promise<Dto[]> {
     try {
@@ -50,6 +57,8 @@ export abstract class BaseController<
 
   @Get('')
   @ApiOperation({ summary: 'Get and paginate all items' })
+  @ApiResponse({ status: 200, description: 'Items retrieved successfully', type: Pagination<CompanyDeviceDto> })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
   public async findAndPaginate(@Query('page') page = 1, @Query('limit') limit = 10): Promise<Pagination<Dto>> {
     try {
@@ -61,12 +70,29 @@ export abstract class BaseController<
 
   @Put(':id')
   @ApiOperation({ summary: 'Update an item' })
+  @ApiResponse({ status: 200, description: 'Item updated successfully', type: CompanyDeviceDto })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
-  public async update(@Param('id') id: string, @Body() updateDto: UpdateDto): Promise<Dto> {
+  public async put(@Param('id') id: string, @Body() updateDto: UpdateDto): Promise<Dto> {
     try {
       await this.baseService.update(id, updateDto);
 
-      return await this.get(id);
+      return await this.findOne(id);
+    } catch (error) {
+      return handleControllerGenericErrors(error);
+    }
+  }
+
+  @Patch(':id')
+  @ApiOperation({ summary: 'Partially update an item' })
+  @ApiResponse({ status: 200, description: 'Item updated successfully', type: CompanyDeviceDto })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden' })
+  public async patch(@Param('id') id: string, @Body() updateDto: UpdateDto): Promise<Dto> {
+    try {
+      await this.baseService.update(id, updateDto);
+
+      return await this.findOne(id);
     } catch (error) {
       return handleControllerGenericErrors(error);
     }
@@ -74,11 +100,12 @@ export abstract class BaseController<
 
   @Delete(':id')
   @ApiOperation({ summary: 'Delete an item' })
-  @ApiResponse({ status: 200, type: Boolean })
+  @ApiResponse({ status: 200, description: 'Item deleted successfully', type: Boolean })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
-  public async softDelete(@Param('id') id: string): Promise<boolean> {
+  public async delete(@Param('id') id: string): Promise<boolean> {
     try {
-      return await this.baseService.softDelete(id);
+      return await this.baseService.delete(id);
     } catch (error) {
       return handleControllerGenericErrors(error);
     }

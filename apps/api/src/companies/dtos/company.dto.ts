@@ -30,3 +30,7 @@ export class CompanyDto implements CompanyEntity {
   @ApiProperty()
   companyMembers: CompanyMemberDto[];
 }
+
+export const toDto = (companyEntity: CompanyEntity): CompanyDto => {
+  return companyEntity as unknown as CompanyDto;
+};
