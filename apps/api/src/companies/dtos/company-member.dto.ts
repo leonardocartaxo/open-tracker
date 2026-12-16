@@ -38,3 +38,7 @@ export class CompanyMemberDto implements CompanyMemberEntity {
   @ApiProperty()
   userId: string;
 }
+
+export const toDto = (companyMemberDto: CompanyMemberDto): CompanyMemberDto => {
+  return companyMemberDto as unknown as CompanyMemberDto;
+};
